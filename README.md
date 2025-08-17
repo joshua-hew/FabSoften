@@ -41,6 +41,59 @@ Usage: 7z <command> [<switches>...] <archive_name> [<file_names>...] [@listfile]
 <!-- On Linux or macOS, you need `bzip2`. -->
 
 ## Build
+
+### macOS Setup
+
+1. **Install dependencies using Homebrew**:
+```bash
+# Install CMake 3.21+
+brew install cmake
+
+# Install OpenCV 4+
+brew install opencv
+
+# Install dlib (for face landmark detection)
+brew install dlib
+
+# Install bzip2 for model extraction
+brew install bzip2
+
+# Optional: Install doxygen for documentation
+brew install doxygen
+```
+
+2. **Build the project**:
+```bash
+mkdir build
+cd build
+
+# Configure with proper C++ standard library paths and disable problematic warnings
+cmake .. \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_INSTALL_PREFIX=~/fabsoften_install \
+  -DCMAKE_CXX_FLAGS="-I/usr/local/Cellar/llvm/19.1.2/include/c++/v1 -Wno-deprecated-declarations"
+
+# Build the project
+cmake --build . --config Release
+
+# Install the library and tools
+cmake --install . --prefix ~/fabsoften_install
+```
+
+3. **Test the installation**:
+```bash
+# Test the command line tool
+~/fabsoften_install/bin/Soften --help
+```
+
+**Notes**: 
+- The project uses C++20 features and requires Clang++ 13+ (available with recent Xcode)
+- Face landmark models will be automatically downloaded during CMake configuration
+- If you have a different LLVM version, adjust the include path in CMAKE_CXX_FLAGS accordingly
+- The build creates `libFabSoften.dylib` (main library) and `Soften` (command line tool)
+
+### Windows
+
 On Windows, it's highly recommended to use `Powershell` or [Windows Terminal](https://aka.ms/terminal) to build this project:
 
 <!-- I believe pro-Linux/macOS users are savvy enough to fix any problems on their own. ;) -->

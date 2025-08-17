@@ -1,6 +1,7 @@
 #ifndef LIBFABSOFTEN_H
 #define LIBFABSOFTEN_H
 
+#include <cstddef>
 #include "fabsoften/Platform.h"
 
 #ifdef __cplusplus

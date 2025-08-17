@@ -3,7 +3,7 @@
 ///
 /// Soften.exe [params] image landmark_model
 
-#include "fabsoften\LibFabSoften.h"
+#include "fabsoften/LibFabSoften.h"
 #include <iostream>
 #include <opencv2/imgcodecs.hpp>
 
